@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatti - SPLIT</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="../index.html">
+                SPLIT<span>.</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#features">Funzionalità</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="listings.html">Inserzioni</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Chi siamo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contatti</a>
+                    </li>
+                    <li class="nav-item" id="navbar-session"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container-fluid px-4">
+            <div class="hero-content row align-items-center" style="min-height: 400px;">
+                <div class="col-lg-8">
+                    <h1>Contattaci</h1>
+                    <p>Hai domande? Siamo qui per aiutarti. Contattaci in qualsiasi modo sia più comodo per te.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section">
+        <div class="container-fluid px-4">
+            <div class="row g-5">
+                <!-- CONTACT FORM -->
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="mb-0">Inviaci un messaggio</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="contact-form">
+                                <!-- Nome -->
+                                <div class="form-group mb-4">
+                                    <label class="form-label" for="name">Nome *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="form-group mb-4">
+                                    <label class="form-label" for="email">Email *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+
+                                <!-- Telefono -->
+                                <div class="form-group mb-4">
+                                    <label class="form-label" for="phone">Telefono</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone">
+                                    <div class="invalid-feedback"></div>
+                                </div>
+
+                                <!-- Oggetto -->
+                                <div class="form-group mb-4">
+                                    <label class="form-label" for="subject">Oggetto *</label>
+                                    <select class="form-select" id="subject" name="subject" required>
+                                        <option value="">Seleziona un argomento</option>
+                                        <option value="support">Supporto tecnico</option>
+                                        <option value="partnership">Partnership</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="question">Domanda generale</option>
+                                        <option value="other">Altro</option>
+                                    </select>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+
+                                <!-- Messaggio -->
+                                <div class="form-group mb-4">
+                                    <label class="form-label" for="message">Messaggio *</label>
+                                    <textarea class="form-control" id="message" name="message" rows="6" placeholder="Scrivi il tuo messaggio..." required></textarea>
+                                    <div class="form-text">Descrivi il tuo messaggio in dettaglio in modo che possiamo aiutarti meglio</div>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+
+                                <!-- Checkbox privacy -->
+                                <div class="form-group mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required>
+                                        <label class="form-check-label" for="privacy">
+                                            Accetto la <a href="#">privacy policy</a> e voglio ricevere comunicazioni da SPLIT *
+                                        </label>
+                                    </div>
+                                    <div class="invalid-feedback d-block">Devi accettare la privacy policy</div>
+                                </div>
+
+                                <!-- Submit -->
+                                <button type="submit" class="btn btn-primary btn-lg">Invia messaggio</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT INFO -->
+                <div class="col-lg-4">
+                    <!-- Main Contact Info -->
+                    <div style="margin-bottom: 2rem;">
+                        <h5 style="color: #0066cc; font-weight: 600; margin-bottom: 1rem;">Contatti diretti</h5>
+                        <div style="margin-bottom: 1.5rem;">
+                            <h6 style="color: #0066cc; font-weight: 600;">Email</h6>
+                            <p style="margin-bottom: 0.25rem;">
+                                <a href="mailto:info@split.pro">info@split.pro</a>
+                            </p>
+                            <p style="font-size: 0.85rem; color: #666; margin-bottom: 0;">
+                                Risponderemo entro 24 ore
+                            </p>
+                        </div>
+
+                        <hr style="margin: 1rem 0;">
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <h6 style="color: #0066cc; font-weight: 600;">Telefono</h6>
+                            <p style="margin-bottom: 0.25rem;">
+                                <a href="tel:+39021234567">+39 02 1234 5678</a>
+                            </p>
+                            <p style="font-size: 0.85rem; color: #666; margin-bottom: 0;">
+                                Lun-Ven 09:00-18:00
+                            </p>
+                        </div>
+
+                        <hr style="margin: 1rem 0;">
+
+                        <div>
+                            <h6 style="color: #0066cc; font-weight: 600;">Ufficio principale</h6>
+                            <p style="margin-bottom: 0; font-size: 0.9rem; color: #666;">
+                                Via Torino 123<br>
+                                20100 Milano (MI)<br>
+                                Italia
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Response Time Info -->
+                    <div style="margin-bottom: 2rem;">
+                        <h5 style="color: #0066cc; font-weight: 600; margin-bottom: 1rem;">⏱️ Tempi di risposta</h5>
+                        <ul style="margin-bottom: 0; padding-left: 1.5rem; color: #666; font-size: 0.9rem;">
+                            <li><strong>Email:</strong> entro 24 ore</li>
+                            <li><strong>Telefono:</strong> entro 2 ore (orario ufficio)</li>
+                            <li><strong>Form:</strong> entro 24 ore</li>
+                        </ul>
+                    </div>
+
+                    <!-- FAQ Info -->
+                    <div>
+                        <h5 style="color: #1a1a1a; font-weight: 600; margin-bottom: 1rem;">❓ Domande frequenti</h5>
+                        <ul style="margin-bottom: 0; padding-left: 1.5rem; color: #666; font-size: 0.9rem;">
+                            <li><a href="#">Come registro un account?</a></li>
+                            <li><a href="#">Quali sono i costi?</a></li>
+                            <li><a href="#">Come funziona il pagamento?</a></li>
+                            <li><a href="#">Posso modificare un'inserzione?</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICE LOCATIONS -->
+    <section class="section bg-light">
+        <div class="container-fluid px-4">
+            <h2 class="mb-5 text-center">Dove siamo</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Milano - Headquarters</h5>
+                            <p>
+                                Via Torino 123<br>
+                                20100 Milano (MI)<br>
+                                Italia
+                            </p>
+                            <p style="font-size: 0.85rem; color: #666;">
+                                Tel: +39 02 1234 5678<br>
+                                Email: milano@split.pro
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Roma - Ufficio</h5>
+                            <p>
+                                Via del Corso 456<br>
+                                00186 Roma (RM)<br>
+                                Italia
+                            </p>
+                            <p style="font-size: 0.85rem; color: #666;">
+                                Tel: +39 06 9876 5432<br>
+                                Email: roma@split.pro
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Torino - Ufficio</h5>
+                            <p>
+                                Corso Garibaldi 789<br>
+                                10100 Torino (TO)<br>
+                                Italia
+                            </p>
+                            <p style="font-size: 0.85rem; color: #666;">
+                                Tel: +39 011 2345 678<br>
+                                Email: torino@split.pro
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL SECTION -->
+    <section class="section">
+        <div class="container-fluid px-4 text-center">
+            <h2 class="mb-4">Seguici sui social</h2>
+            <p class="text-muted mb-4" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+                Reste aggiornato su novità, case studies e consigli dal nostro team di esperti
+            </p>
+            <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#" style="font-size: 2rem; text-decoration: none; color: #0066cc;">👨‍💼 LinkedIn</a>
+                <a href="#" style="font-size: 2rem; text-decoration: none; color: #0066cc;">📷 Instagram</a>
+                <a href="#" style="font-size: 2rem; text-decoration: none; color: #0066cc;">𝕏 Twitter</a>
+                <a href="#" style="font-size: 2rem; text-decoration: none; color: #0066cc;">📘 Facebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container-fluid px-4">
+            <div class="row mb-4">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>SPLIT</h5>
+                    <p>Piattaforma professionale per sopralluoghi architettonici.</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Link utili</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="listings.html">Inserzioni</a></li>
+                        <li><a href="about.html">Chi siamo</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Comunità</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Risorse</a></li>
+                        <li><a href="#">Forum</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contatti</h5>
+                    <p>
+                        <strong>Email:</strong> info@split.pro<br>
+                        <strong>Telefono:</strong> +39 02 1234 5678
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPLIT. Tutti i diritti riservati. | <a href="#">Privacy</a> | <a href="#">Termini</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavbarWithSession();
+        });
+    </script>
+</body>
+</html>

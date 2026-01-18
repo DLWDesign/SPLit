@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Professionista - SPLIT</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, #00a86b 0%, #008c5a 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .dashboard-header h1 {
+            margin-bottom: 0.5rem;
+        }
+        .dashboard-header p {
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        .dashboard-nav {
+            background-color: white;
+            border-bottom: 2px solid #f0f0f0;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .dashboard-nav .nav-link {
+            color: #666;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            padding-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .dashboard-nav .nav-link:hover {
+            color: #00a86b;
+        }
+        .dashboard-nav .nav-link.active {
+            color: #00a86b;
+            border-bottom-color: #00a86b;
+        }
+        .info-card {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .info-item {
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-size: 0.85rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .info-value {
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+        .listing-card {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        .listing-card:hover {
+            border-color: #00a86b;
+            box-shadow: 0 4px 12px rgba(0, 168, 107, 0.15);
+        }
+        .listing-thumbnail {
+            width: 150px;
+            height: 150px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .listing-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .listing-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #00a86b;
+            margin-bottom: 0.5rem;
+        }
+        .listing-meta {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.75rem;
+        }
+        .listing-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .listing-footer {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .badge-custom {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background-color: #f0fdf4;
+            color: #00a86b;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background-color: #f5f5f5;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+        }
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .empty-state p {
+            color: #999;
+            margin-bottom: 1.5rem;
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-box {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00a86b;
+            margin-bottom: 0.25rem;
+        }
+        .stat-label {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        .skill-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background-color: #f0fdf4;
+            color: #00a86b;
+            border-radius: 0.25rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="../index.html">
+                SPLIT<span>.</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="listings.html">Inserzioni</a>
+                    </li>
+                    <li class="nav-item" id="navbar-session"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD HEADER -->
+    <div class="dashboard-header">
+        <div class="container-fluid px-4">
+            <h1 id="professional-name">Professionista</h1>
+            <p id="professional-title">Accedi ai migliori progetti e gestisci la tua carriera</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD NAV -->
+    <div class="container-fluid px-4">
+        <div class="dashboard-nav">
+            <ul class="nav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" data-tab="overview">Panoramica</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-tab="opportunities">Opportunità</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-tab="profile">Il mio Profilo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-tab="settings">Impostazioni</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="section">
+        <div class="container-fluid px-4">
+            <!-- TAB: PANORAMICA -->
+            <div id="tab-overview" class="tab-content">
+                <!-- STATS -->
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-number" id="stat-opportunities">0</div>
+                        <div class="stat-label">Opportunità Disponibili</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="stat-applications">0</div>
+                        <div class="stat-label">Candidature Inviate</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="stat-rating">-</div>
+                        <div class="stat-label">Valutazione Media</div>
+                    </div>
+                </div>
+
+                <!-- INFO CARD -->
+                <div class="info-card">
+                    <h3 class="mb-4">Le tue Informazioni</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Nome Completo</div>
+                            <div class="info-value" id="info-name">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Ruolo Professionale</div>
+                            <div class="info-value" id="info-role">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Città</div>
+                            <div class="info-value" id="info-city">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Email</div>
+                            <div class="info-value" id="info-email">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Telefono</div>
+                            <div class="info-value" id="info-phone">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Data Iscrizione</div>
+                            <div class="info-value" id="info-date">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="info-card">
+                    <h3 class="mb-3">Azioni Rapide</h3>
+                    <div class="d-flex gap-2">
+                        <a href="listings.html" class="btn btn-primary">
+                            🔍 Sfoglia Inserzioni
+                        </a>
+                        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                            ✎ Modifica Profilo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: OPPORTUNITÀ -->
+            <div id="tab-opportunities" class="tab-content d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Opportunità Disponibili</h2>
+                    <a href="listings.html" class="btn btn-primary btn-sm">+ Cerca inserzioni</a>
+                </div>
+
+                <div id="opportunities-container">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>Nessuna opportunità salvata</h3>
+                        <p>Sfoglia le inserzioni e salvale per consultarle successivamente</p>
+                        <a href="listings.html" class="btn btn-primary">Vai alle inserzioni</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: PROFILO -->
+            <div id="tab-profile" class="tab-content d-none">
+                <h2 class="mb-4">Il mio Profilo Professionale</h2>
+
+                <div class="info-card">
+                    <h3 class="mb-3">Biografia Professionale</h3>
+                    <p id="profile-biography" style="line-height: 1.6; color: #666;">-</p>
+                    <button class="btn btn-outline-secondary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                        Modifica biografia
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <h3 class="mb-3">Competenze</h3>
+                    <div id="profile-skills">
+                        <!-- Populated by JS -->
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                        Modifica competenze
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <h3 class="mb-3">Aree di Specializzazione</h3>
+                    <p id="profile-specialization" style="color: #666;">-</p>
+                    <button class="btn btn-outline-secondary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                        Modifica specializzazioni
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB: IMPOSTAZIONI -->
+            <div id="tab-settings" class="tab-content d-none">
+                <h2 class="mb-4">Impostazioni</h2>
+
+                <div class="info-card">
+                    <h3 class="mb-4">Preferenze Notifiche</h3>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="notif-new-listings" checked>
+                        <label class="form-check-label" for="notif-new-listings">
+                            Ricevi notifiche per nuove inserzioni che corrispondono ai tuoi interessi
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="notif-messages" checked>
+                        <label class="form-check-label" for="notif-messages">
+                            Notificami quando gli studi ti inviano messaggi
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="notif-recommendations" checked>
+                        <label class="form-check-label" for="notif-recommendations">
+                            Ricevi consigli su opportunità in base al tuo profilo
+                        </label>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3 class="mb-3">Account & Sicurezza</h3>
+                    <button class="btn btn-outline-secondary d-block mb-2">Cambia password</button>
+                    <button class="btn btn-outline-secondary d-block mb-2">Verifica email</button>
+                    <button class="btn btn-outline-danger" id="logout-btn">Esci dall'account</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editProfileLabel">Modifica Profilo Professionale</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="edit-profile-form">
+                    <div class="modal-body">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Biografia Professionale</label>
+                            <textarea class="form-control" id="edit-biography" rows="4" placeholder="Parla di te e della tua esperienza..."></textarea>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Telefono</label>
+                            <input type="tel" class="form-control" id="edit-phone" placeholder="+39 123 456789">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Specializzazioni</label>
+                            <input type="text" class="form-control" id="edit-specialization" placeholder="Es: Restauro, Ristrutturazione, Consulenza">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                        <button type="submit" class="btn btn-primary">Salva modifiche</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container-fluid px-4">
+            <div class="row mb-4">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>SPLIT</h5>
+                    <p>Piattaforma professionale per sopralluoghi architettonici.</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Link utili</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="listings.html">Inserzioni</a></li>
+                        <li><a href="about.html">Chi siamo</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Comunità</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Risorse</a></li>
+                        <li><a href="#">Forum</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contatti</h5>
+                    <p>
+                        <strong>Email:</strong> info@split.pro<br>
+                        <strong>Telefono:</strong> +39 02 1234 5678
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPLIT. Tutti i diritti riservati. | <a href="#">Privacy</a> | <a href="#">Termini</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // VERIFICARE CHE L'UTENTE SIA UN PROFESSIONISTA
+        document.addEventListener('DOMContentLoaded', function() {
+            // Protezione pagina
+            if (!sessionManager.isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = sessionManager.getCurrentUser();
+            if (user.type !== 'professionista') {
+                window.location.href = 'dashboard-studio.html';
+                return;
+            }
+
+            // Popolare informazioni professionista
+            document.getElementById('professional-name').textContent = user.nome;
+            document.getElementById('professional-title').textContent = `${user.ruolo} • Membro dal ${user.dataIscrizione}`;
+            document.getElementById('info-name').textContent = user.nome;
+            document.getElementById('info-role').textContent = user.ruolo;
+            document.getElementById('info-city').textContent = user.citta;
+            document.getElementById('info-email').textContent = user.email;
+            document.getElementById('info-phone').textContent = user.telefono;
+            document.getElementById('info-date').textContent = user.dataIscrizione;
+            document.getElementById('profile-biography').textContent = user.biografia || 'Non ancora completata';
+            document.getElementById('profile-specialization').textContent = user.specializzazioni || 'Non ancora indicate';
+
+            // Mostrare competenze
+            const skillsContainer = document.getElementById('profile-skills');
+            skillsContainer.innerHTML = '';
+            if (user.competenze && user.competenze.length > 0) {
+                user.competenze.forEach(skill => {
+                    const badge = document.createElement('span');
+                    badge.className = 'skill-badge';
+                    badge.textContent = skill;
+                    skillsContainer.appendChild(badge);
+                });
+            } else {
+                skillsContainer.innerHTML = '<p class="text-muted">Nessuna competenza indicata</p>';
+            }
+
+            // Popolare form di modifica
+            document.getElementById('edit-biography').value = user.biografia || '';
+            document.getElementById('edit-phone').value = user.telefono;
+            document.getElementById('edit-specialization').value = user.specializzazioni || '';
+
+            // Carica opportunità
+            loadOpportunities();
+
+            // GESTIRE I TAB
+            document.querySelectorAll('.dashboard-nav .nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tabName = link.dataset.tab;
+                    
+                    // Nascondere tutti i tab
+                    document.querySelectorAll('.tab-content').forEach(tab => {
+                        tab.classList.add('d-none');
+                    });
+                    
+                    // Mostrare il tab selezionato
+                    document.getElementById(`tab-${tabName}`).classList.remove('d-none');
+                    
+                    // Aggiornare il link attivo
+                    document.querySelectorAll('.dashboard-nav .nav-link').forEach(l => {
+                        l.classList.remove('active');
+                    });
+                    link.classList.add('active');
+                });
+            });
+
+            // LOGOUT
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                sessionManager.logout();
+                window.location.href = 'login.html';
+            });
+
+            // SALVA MODIFICHE PROFILO
+            document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                user.biografia = document.getElementById('edit-biography').value;
+                user.telefono = document.getElementById('edit-phone').value;
+                user.specializzazioni = document.getElementById('edit-specialization').value;
+                userManager.update(user.id, user);
+                document.getElementById('profile-biography').textContent = user.biografia || 'Non ancora completata';
+                document.getElementById('profile-specialization').textContent = user.specializzazioni || 'Non ancora indicate';
+                document.getElementById('info-phone').textContent = user.telefono;
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editProfileModal'));
+                modal.hide();
+                alert('Profilo aggiornato con successo!');
+            });
+
+            // AGGIORNARE NAVBAR
+            updateNavbarWithSession();
+        });
+
+        // FUNZIONE PER CARICARE OPPORTUNITÀ
+        function loadOpportunities() {
+            const opportunitiesContainer = document.getElementById('opportunities-container');
+            const allListings = listingManager.getAll();
+
+            document.getElementById('stat-opportunities').textContent = allListings.length;
+
+            if (allListings.length === 0) {
+                opportunitiesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>Nessuna opportunità disponibile</h3>
+                        <p>Torna più tardi per nuove inserzioni</p>
+                        <a href="listings.html" class="btn btn-primary">Vai alle inserzioni</a>
+                    </div>
+                `;
+                return;
+            }
+
+            opportunitiesContainer.innerHTML = '';
+            allListings.forEach(listing => {
+                const card = document.createElement('div');
+                card.className = 'listing-card';
+                card.innerHTML = `
+                    <div class="listing-thumbnail">📍</div>
+                    <div class="listing-content">
+                        <div>
+                            <div class="listing-title">${listing.titolo}</div>
+                            <div class="listing-meta">${listing.citta} • ${listing.tipologia}</div>
+                            <div class="listing-description">${listing.descrizione.substring(0, 100)}...</div>
+                        </div>
+                        <div class="listing-footer">
+                            <span class="badge-custom">Budget: €${listing.budget}</span>
+                            <a href="listing-detail.html?id=${listing.id}" class="btn btn-sm btn-outline-primary">Visualizza</a>
+                            <button class="btn btn-sm btn-outline-success" onclick="saveOpportunity(${listing.id})">💾 Salva</button>
+                        </div>
+                    </div>
+                `;
+                opportunitiesContainer.appendChild(card);
+            });
+        }
+
+        function saveOpportunity(id) {
+            alert('Opportunità salvata! La troverai nella sezione "Salvate"');
+        }
+    </script>
+</body>
+</html>

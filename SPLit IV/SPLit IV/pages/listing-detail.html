@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dettagli inserzione - SPLIT</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="../index.html">
+                SPLIT<span>.</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#features">Funzionalità</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="listings.html">Inserzioni</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Chi siamo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contatti</a>
+                    </li>
+                    <li class="nav-item" id="navbar-session"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <section class="section bg-light">
+        <div class="container-fluid px-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="listings.html">Inserzioni</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dettagli</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- LISTING DETAIL -->
+    <section class="section">
+        <div class="container-fluid px-4">
+            <div id="listing-detail-container">
+                <!-- Contenuto caricato da JavaScript -->
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Caricamento...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMILAR LISTINGS SECTION -->
+    <section class="section bg-light">
+        <div class="container-fluid px-4">
+            <h2 class="mb-4">Inserzioni simili</h2>
+            <div class="row g-4">
+                <!-- Similar listings -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card listing-card">
+                        <div class="listing-card-image">
+                            <i class="bi bi-building" style="font-size: 3rem; color: #0066cc;"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="listing-badge">Ristrutturazione</div>
+                            <h5 class="card-title">Ristrutturazione bagno e cucina</h5>
+                            <p class="card-text">Valutazione spazi e progettazione interventi moderni...</p>
+                            <div class="listing-meta">
+                                <div class="listing-meta-item">
+                                    <span>📍</span>
+                                    <span>Milano, Lombardia</span>
+                                </div>
+                            </div>
+                            <div class="listing-price">€ 8.500</div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="listing-detail.html?id=7" class="btn btn-primary btn-sm w-100">
+                                Visualizza dettagli
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card listing-card">
+                        <div class="listing-card-image">
+                            <i class="bi bi-building" style="font-size: 3rem; color: #0066cc;"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="listing-badge">Progettazione</div>
+                            <h5 class="card-title">Progettazione villa moderna</h5>
+                            <p class="card-text">Design contemporaneo su lotto di 2000 mq...</p>
+                            <div class="listing-meta">
+                                <div class="listing-meta-item">
+                                    <span>📍</span>
+                                    <span>Como, Lombardia</span>
+                                </div>
+                            </div>
+                            <div class="listing-price">€ 15.000</div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="listing-detail.html?id=8" class="btn btn-primary btn-sm w-100">
+                                Visualizza dettagli
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card listing-card">
+                        <div class="listing-card-image">
+                            <i class="bi bi-building" style="font-size: 3rem; color: #0066cc;"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="listing-badge">Consulenza</div>
+                            <h5 class="card-title">Consulenza sostenibilità edifici</h5>
+                            <p class="card-text">Valutazione certificazioni energetiche...</p>
+                            <div class="listing-meta">
+                                <div class="listing-meta-item">
+                                    <span>📍</span>
+                                    <span>Monza, Lombardia</span>
+                                </div>
+                            </div>
+                            <div class="listing-price">€ 4.200</div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="listing-detail.html?id=9" class="btn btn-primary btn-sm w-100">
+                                Visualizza dettagli
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white;">
+        <div class="container-fluid px-4">
+            <div class="text-center">
+                <h2 style="color: white; margin-bottom: 1.5rem;">Non hai trovato quello che cerchi?</h2>
+                <p style="color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 2rem;">
+                    Pubblica la tua inserzione e ricevi offerte da professionisti qualificati
+                </p>
+                <a href="create-listing.html" class="btn btn-primary btn-lg">Pubblica inserzione</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container-fluid px-4">
+            <div class="row mb-4">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>SPLIT</h5>
+                    <p>Piattaforma professionale per sopralluoghi architettonici.</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Link utili</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="listings.html">Inserzioni</a></li>
+                        <li><a href="about.html">Chi siamo</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Comunità</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Risorse</a></li>
+                        <li><a href="#">Forum</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contatti</h5>
+                    <p>
+                        <strong>Email:</strong> info@split.pro<br>
+                        <strong>Telefono:</strong> +39 02 1234 5678
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SPLIT. Tutti i diritti riservati. | <a href="#">Privacy</a> | <a href="#">Termini</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavbarWithSession();
+        });
+    </script>
+</body>
+</html>
